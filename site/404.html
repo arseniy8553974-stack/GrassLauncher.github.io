@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Страница не найдена | GrassLauncher</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1410;--card:rgba(18,31,24,.78);--text:#f4f8f5;--muted:#b7c7bd;--gold:#ffd27a;--green:#7fd36a;--red:#e05a5a;--border:rgba(255,255,255,.10)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:Manrope,system-ui,sans-serif;color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(224,90,90,.22), transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, rgba(127,211,106,.18), transparent 60%),
+        radial-gradient(circle at top,#1d3a29 0,#0b1410 55%);
+      overflow:hidden}
+    .snow,.snow:before,.snow:after{position:fixed;inset:-200px 0 0 0;content:"";background-image:
+      radial-gradient(2px 2px at 20px 30px,#fff 100%,transparent),
+      radial-gradient(2px 2px at 80px 120px,rgba(255,255,255,.9) 100%,transparent),
+      radial-gradient(1.5px 1.5px at 140px 80px,rgba(255,255,255,.8) 100%,transparent),
+      radial-gradient(2px 2px at 220px 160px,rgba(255,255,255,.9) 100%,transparent),
+      radial-gradient(1.5px 1.5px at 300px 40px,rgba(255,255,255,.75) 100%,transparent);
+      background-size:320px 220px;animation:snow 18s linear infinite;opacity:.45;pointer-events:none}
+    .snow:before{margin-left:-40px;animation-duration:24s;opacity:.3;filter:blur(.5px)}
+    .snow:after{margin-left:-80px;animation-duration:30s;opacity:.22;filter:blur(1px)}
+    @keyframes snow{to{transform:translateY(220px)}}
+    .card{position:relative;max-width:760px;width:100%;padding:42px 32px;border-radius:30px;background:var(--card);border:1px solid var(--border);
+      box-shadow:0 24px 80px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px);text-align:center}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,210,122,.1);border:1px solid rgba(255,210,122,.2);color:#ffe6ae;font-size:13px;font-weight:800;margin-bottom:18px}
+    .code{font-family:Unbounded,Manrope,sans-serif;font-size:clamp(72px,14vw,140px);line-height:.9;margin:0;
+      background:linear-gradient(135deg,#ffe3a0 0%,#7fd36a 45%,#ff8a8a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 10px 30px rgba(0,0,0,.25))}
+    h1{margin:16px 0 12px;font-size:clamp(26px,4vw,40px);line-height:1.15}
+    p{margin:0 auto 10px;color:var(--muted);line-height:1.75;max-width:560px;font-size:16px}
+    .path{display:inline-block;margin:14px 0 0;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.06);color:#e7efe9;word-break:break-all;font-size:13px}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-width:170px;padding:14px 22px;border-radius:16px;text-decoration:none;font-weight:800;transition:transform .15s ease,filter .15s ease}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+    .btn-primary{background:linear-gradient(135deg,#f0c96a 0%,#7fd36a 100%);color:#102012}
+    .btn-ghost{color:var(--text);border:1px solid var(--border);background:rgba(255,255,255,.04)}
+    .hint{margin-top:18px;font-size:13px;color:#93a59a}
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <main class="card">
+    <div class="badge">🎄 GrassLauncher</div>
+    <p class="code">404</p>
+    <h1>Такой страницы не существует</h1>
+    <p>Похоже, ссылка устарела или вы попали на несуществующий компонент сайта.</p>
+    <p id="missing-wrap" style="display:none">Запрошенный адрес: <span class="path" id="missing-path"></span></p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">На главную</a>
+      <a class="btn btn-ghost" href="/#download">Скачать лаунчер</a>
+    </div>
+    <div class="hint">Если вы открыли ссылку из старого сообщения, попробуйте начать с главной страницы.</div>
+  </main>
+  <script>
+    const p = new URLSearchParams(location.search).get('path') || (location.pathname !== '/404.html' ? location.pathname : '');
+    if (p) { document.getElementById('missing-path').textContent = p; document.getElementById('missing-wrap').style.display = 'block'; }
+  </script>
+</body>
+</html>

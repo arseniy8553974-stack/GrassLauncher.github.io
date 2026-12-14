@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">GrassLauncher</title>
+  <defs>
+    <linearGradient id="g1" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a9ffbd"/>
+      <stop offset="0.55" stop-color="#5ee08a"/>
+      <stop offset="1" stop-color="#28b45c"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="14" y1="30" x2="50" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1a2c20"/>
+      <stop offset="1" stop-color="#0c1510"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g2)" stroke="#7ef29b" stroke-opacity=".35"/>
+  <path d="M32 11 52 22v13L32 46 12 35V22Z" fill="url(#g1)"/>
+  <path d="M12 35 32 46v7L12 42Z" fill="#2b7a48"/>
+  <path d="M52 35 32 46v7l20-11Z" fill="#195a34"/>
+  <path d="M32 17v13l11 6V23Z" fill="#8bf7a9" opacity=".45"/>
+  <path d="M32 17 21 23v13l11 6Z" fill="#c6ffd4" opacity=".25"/>
+  <path d="M25 33c1-6 5-9 10-10-1 5-4 8-10 10Z" fill="#0b3d21" opacity=".55"/>
+</svg>
